@@ -49,9 +49,9 @@ checksum = "55248b47b0caf0546f7988906588779981c43bb1bc9d0c44087278f80cdb44ba"
 
 [[package]]
 name = "biscuit-auth"
-version = "7.0.0-alpha.4"
+version = "7.0.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c3bf746be6281ff67063f156d431e4e4285e997f1c482adc06ee48dbba66ad1"
+checksum = "4305e1f5d3f5cc7087c63cc031d089d9fe561b3beb24a9214aeb800214149adb"
 dependencies = [
  "base64 0.22.1",
  "biscuit-parser",
