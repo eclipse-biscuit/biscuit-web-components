@@ -13,7 +13,7 @@
     "./dist/esm/src/index.js"
   ],
   "author": "Geoffroy Couprie",
-  "version": "0.8.0-alpha.2",
+  "version": "0.8.0-rc.1",
   "scripts": {
     "build:wasm": "wasm-pack build wasm --target web --out-dir ../src/biscuit-wasm --out-name biscuit --no-pack && rm src/biscuit-wasm/.gitignore",
     "start": "npm run build:wasm && wds --node-resolve --open demo/",
