@@ -12,7 +12,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 wasm-bindgen = { version = "0.2.78", features = ["serde-serialize"] }
 serde-wasm-bindgen = "0.4.5"
-biscuit-auth = { version = "7.0.0-rc.1", features = ["wasm", "serde-types"] }
+biscuit-auth = { version = "7.0.0", features = ["wasm", "serde-types"] }
 rand = "0.10"
 getrandom = { version = "0.4", features = ["wasm_js"] }
 log = "0.4"

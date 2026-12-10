@@ -11,6 +11,7 @@ import {
   generate_token,
   generate_keypair,
   generate_ecdsa_keypair,
+  generate_secp384r1_keypair,
   get_public_key,
 } from "./biscuit-wasm/biscuit.js";
 import {
@@ -91,6 +92,9 @@ export class BcTokenGenerator extends LitElement {
     if (this._alg == "secp256r1") {
       const { private_key } = generate_ecdsa_keypair();
       this.privateKey = private_key;
+    } else if (this._alg == "secp384r1") {
+      const { private_key } = generate_secp384r1_keypair();
+      this.privateKey = private_key;
     } else {
       const { private_key } = generate_keypair();
       this.privateKey = private_key;
@@ -124,6 +128,7 @@ export class BcTokenGenerator extends LitElement {
           <select @change=${this._onUpdatedAlg}>
             <option value="ed25519">ed25519</option>
             <option value="secp256r1">secp256r1</option>
+            <option value="secp384r1">secp384r1</option>
           </select>
         </p>
       </div>
