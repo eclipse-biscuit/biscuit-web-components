@@ -58,6 +58,17 @@ pub fn generate_ecdsa_keypair() -> JsValue {
 }
 
 #[wasm_bindgen]
+pub fn generate_secp384r1_keypair() -> JsValue {
+    let kp = PrivateKey::new_with_algorithm(biscuit_auth::Algorithm::Secp384r1);
+
+    serde_wasm_bindgen::to_value(&KeyPairJs {
+        private_key: kp.to_prefixed_string(),
+        public_key: kp.public().to_string(),
+    })
+    .unwrap()
+}
+
+#[wasm_bindgen]
 pub fn get_public_key(private_key: String) -> Result<String, JsValue> {
     let private: PrivateKey = private_key.as_str().parse().map_err(|err| {
         serde_wasm_bindgen::to_value(&GenerateTokenError::KeyPairError(err)).unwrap()
